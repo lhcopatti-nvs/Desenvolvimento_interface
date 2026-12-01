@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador de cliques</title>
+<!-- O mesmo CSS nas duas versões -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+<!-- JavaScript puro: versão sem framework -->
+<button id="botao" type="button" class="btn btn-primary">
+Cliques: 0
+</button>
+<script>
+let contador = 0
+const botao = document.getElementById('botao')
+
+botao.addEventListener('click', () => {
+contador++
+const impar = contador % 2 === 1
+// O código atualiza o texto e troca a classe do botão.
+botao.textContent = 'Cliques: ' + contador
+botao.classList.toggle('btn-success', impar)
+botao.classList.toggle('btn-primary', !impar)
+})
+</script>
+</body>
+</html>

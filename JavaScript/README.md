@@ -11,3 +11,5 @@
 | aula-02 | [calculadora-media](aula-02/calculadora-media/) | Laboratório 2: calculadora de média ([print](aula-02/evidencias/print-calculadora-media.png)) |
 | aula-02 | [exercicios-basicos2](aula-02/exercicios-basicos2/) | Exercícios de fixação 1 a 5 ([print](aula-02/evidencias/print-exercicios-basicos2.png)) |
 | aula-03 | [calculadora-media](aula-03/calculadora-media/) | Calculadora de Média final, com [registro de testes](aula-03/calculadora-media/registro-de-testes.md) |
+| unidade-06 | [calculadora-media-vue](unidade-06/calculadora-media-vue/) | Calculadora de Média com Bootstrap + Vue ([registro](unidade-06/calculadora-media-vue/registro-de-testes.md)) |
+| unidade-07 | [contador](unidade-07/contador/) | Contador de cliques em JavaScript puro (`contador-js.html`) e em Vue (`contador-vue.html`) ([registro](unidade-07/contador/registro-de-testes.md)) |

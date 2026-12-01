@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contador de cliques</title>
+<!-- O mesmo CSS nas duas versões -->
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css">
+</head>
+<body class="container py-4">
+<!-- Vue: o template descreve o texto e a classe a partir do estado -->
+<div id="app">
+<!-- O evento altera o estado. A classe depende da contagem. -->
+<button type="button" class="btn" @click="contador++"
+:class="contador % 2 === 0 ? 'btn-primary' : 'btn-success'">
+Cliques: {{ contador }}
+</button>
+</div>
+<script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+<script>
+Vue.createApp({
+data() {
+return { contador: 0 } // Estado inicial
+}
+}).mount('#app')
+</script>
+</body>
+</html>
