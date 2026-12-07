@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" font-family="Arial, sans-serif" font-size="13">
+  <rect width="1240" height="760" fill="#f4f4f5"/>
+  <text x="20" y="30" font-size="20" font-weight="bold">Leia Antes — Protótipo (wireframe de baixa fidelidade)</text>
+
+  <!-- ===== Tela 1: Home desktop ===== -->
+  <text x="20" y="62" font-weight="bold">1. Home — desktop</text>
+  <rect x="20" y="72" width="560" height="660" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="20" y="72" width="560" height="40" fill="#e4e4e7" stroke="#000"/>
+  <text x="34" y="97" font-weight="bold">LOGO</text>
+  <text x="380" y="97">Filmes   Como funciona   Sobre</text>
+
+  <rect x="20" y="112" width="560" height="200" fill="#d4d4d8" stroke="#000"/>
+  <rect x="40" y="128" width="110" height="20" fill="#fff" stroke="#000"/><text x="48" y="143">Estreia 18/12</text>
+  <rect x="40" y="158" width="300" height="34" fill="#fff" stroke="#000"/><text x="50" y="180" font-weight="bold">TÍTULO DO FILME EM DESTAQUE</text>
+  <text x="40" y="210">Frase curta de chamada</text>
+  <g fill="#fff" stroke="#000">
+    <rect x="40" y="222" width="50" height="40"/><rect x="98" y="222" width="50" height="40"/>
+    <rect x="156" y="222" width="50" height="40"/><rect x="214" y="222" width="50" height="40"/>
+  </g>
+  <text x="40" y="276" font-size="11">contagem: dias / horas / min / seg</text>
+  <rect x="40" y="282" width="150" height="24" fill="#a1a1aa" stroke="#000"/><text x="52" y="299">Botão: ver HQs</text>
+  <polygon points="470,150 485,190 525,180 500,212 530,240 490,240 480,280 460,248 430,270 440,232 405,228 438,205 420,170 455,186" fill="#fff" stroke="#000"/>
+  <text x="448" y="218" font-size="11">balão</text>
+
+  <text x="40" y="340" font-weight="bold" font-size="15">Escolha o filme</text>
+  <rect x="40" y="352" width="290" height="30" fill="#fff" stroke="#000"/><text x="50" y="372">🔍 Buscar filme ou HQ...</text>
+  <rect x="345" y="352" width="60" height="30" fill="#a1a1aa" stroke="#000"/><text x="355" y="372">Todos</text>
+  <rect x="412" y="352" width="70" height="30" fill="#fff" stroke="#000"/><text x="422" y="372">Marvel</text>
+  <rect x="489" y="352" width="50" height="30" fill="#fff" stroke="#000"/><text x="503" y="372">DC</text>
+
+  <g fill="#e4e4e7" stroke="#000">
+    <rect x="40" y="398" width="115" height="170"/><rect x="170" y="398" width="115" height="170"/>
+    <rect x="300" y="398" width="115" height="170"/><rect x="430" y="398" width="115" height="170"/>
+    <rect x="40" y="582" width="115" height="130"/><rect x="170" y="582" width="115" height="130"/>
+    <rect x="300" y="582" width="115" height="130"/><rect x="430" y="582" width="115" height="130"/>
+  </g>
+  <g font-size="11">
+    <text x="48" y="414">selo   ano</text><text x="48" y="530">Título</text><text x="48" y="546">3 HQs · 0 lidas</text>
+    <rect x="48" y="552" width="98" height="6" fill="#fff" stroke="#000"/>
+  </g>
+
+  <!-- ===== Tela 2: Modal ===== -->
+  <text x="610" y="62" font-weight="bold">2. Modal — HQs do filme</text>
+  <rect x="610" y="72" width="380" height="460" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="610" y="72" width="380" height="130" fill="#d4d4d8" stroke="#000"/>
+  <circle cx="966" cy="94" r="14" fill="#fff" stroke="#000"/><text x="961" y="99">×</text>
+  <rect x="626" y="88" width="56" height="18" fill="#fff" stroke="#000"/><text x="632" y="102" font-size="11">Marvel</text>
+  <text x="626" y="134" font-weight="bold" font-size="16">Título do filme (ano)</text>
+  <text x="626" y="156">Sinopse curta</text>
+  <rect x="626" y="170" width="340" height="8" fill="#fff" stroke="#000"/>
+  <text x="626" y="194" font-size="11">1 de 3 HQs lidas</text>
+
+  <g stroke="#000">
+    <rect x="626" y="218" width="348" height="90" fill="#fafafa"/><rect x="626" y="218" width="8" height="90" fill="#71717a"/>
+    <rect x="626" y="320" width="348" height="90" fill="#fafafa"/><rect x="626" y="320" width="8" height="90" fill="#71717a"/>
+    <rect x="626" y="422" width="348" height="90" fill="#fafafa"/><rect x="626" y="422" width="8" height="90" fill="#d4d4d8"/>
+  </g>
+  <g font-size="11">
+    <text x="644" y="236">ESSENCIAL</text><text x="644" y="254" font-weight="bold" font-size="13">Título da HQ</text>
+    <text x="644" y="270">Título original · ano · autores</text><text x="644" y="288">Por que ler antes do filme</text>
+    <rect x="900" y="232" width="14" height="14" fill="#fff" stroke="#000"/><text x="920" y="244">Já li</text>
+    <text x="644" y="440">OPCIONAL</text>
+  </g>
+
+  <!-- ===== Tela 3: Mobile ===== -->
+  <text x="1020" y="62" font-weight="bold">3. Mobile</text>
+  <rect x="1020" y="72" width="200" height="420" rx="18" fill="#fff" stroke="#000" stroke-width="2"/>
+  <rect x="1030" y="88" width="180" height="26" fill="#e4e4e7" stroke="#000"/><text x="1080" y="106" font-size="11">LOGO + menu</text>
+  <rect x="1030" y="120" width="180" height="110" fill="#d4d4d8" stroke="#000"/>
+  <text x="1040" y="142" font-size="11">Título destaque</text>
+  <g fill="#fff" stroke="#000"><rect x="1040" y="154" width="36" height="28"/><rect x="1080" y="154" width="36" height="28"/><rect x="1120" y="154" width="36" height="28"/><rect x="1160" y="154" width="36" height="28"/></g>
+  <rect x="1040" y="194" width="100" height="22" fill="#a1a1aa" stroke="#000"/>
+  <rect x="1030" y="240" width="180" height="24" fill="#fff" stroke="#000"/><text x="1038" y="256" font-size="11">Buscar...</text>
+  <g fill="#fff" stroke="#000"><rect x="1030" y="270" width="58" height="22"/><rect x="1091" y="270" width="58" height="22"/><rect x="1152" y="270" width="58" height="22"/></g>
+  <g fill="#e4e4e7" stroke="#000"><rect x="1030" y="300" width="86" height="88"/><rect x="1124" y="300" width="86" height="88"/><rect x="1030" y="396" width="86" height="88"/><rect x="1124" y="396" width="86" height="88"/></g>
+  <text x="1020" y="512" font-size="11">2 colunas · filtros ocupam a largura</text>
+
+  <!-- ===== Legenda ===== -->
+  <text x="610" y="580" font-weight="bold">Decisões do protótipo</text>
+  <g font-size="12">
+    <text x="610" y="602">• Destaque no topo = filme que estreia (gancho para o usuário)</text>
+    <text x="610" y="622">• Busca + filtro acima da grade = encontrar rápido (usabilidade)</text>
+    <text x="610" y="642">• Card mostra progresso = feedback visual imediato</text>
+    <text x="610" y="662">• Modal em vez de outra página = não perde o contexto</text>
+    <text x="610" y="682">• Essencial x Opcional = hierarquia clara do que ler primeiro</text>
+    <text x="610" y="702">• Mobile first: 2 colunas, botões grandes para o dedo</text>
+  </g>
+</svg>
