@@ -2,6 +2,8 @@
 
 Projeto Final · Desenvolvimento de Interfaces Web · Luis Henrique Roosevelt Copatti · 2026
 
+## 🔗 [Acessar o site](https://lhcopatti-nvs.github.io/Desenvolvimento_interface/Projeto%20Final/)
+
 ## Proposta
 
 Muita gente assiste a filmes da Marvel e da DC sem entender referências que vêm dos quadrinhos. O **Leia Antes** mostra, para cada filme, quais HQs ler antes:
