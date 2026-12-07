@@ -30,6 +30,18 @@ const filmes = [
     ]
   },
   {
+    id: "supergirl",
+    titulo: "Supergirl",
+    ano: 2026,
+    universo: "dc",
+    cores: ["#1d4ed8", "#b91c1c"],
+    sinopse: "Kara Zor-El, prima do Superman, atravessa o espaço numa aventura sombria ao lado de uma garota que busca vingança.",
+    hqs: [
+      { titulo: "Supergirl: Mulher do Amanhã", original: "Supergirl: Woman of Tomorrow", ano: "2021–2022", autores: "Tom King, Bilquis Evely e Matheus Lopes", nivel: "essencial", porque: "A base do filme: Kara cruza a galáxia com Ruthye, uma garota que quer vingar o pai. Ganhou o prêmio Eisner." },
+      { titulo: "Supergirl: Poder", original: "Supergirl: Power", ano: "2005–2006", autores: "Jeph Loeb e Ian Churchill", nivel: "opcional", porque: "Kara chega à Terra e tenta achar seu lugar ao lado do Superman. Boa para entender quem ela é." }
+    ]
+  },
+  {
     id: "batman",
     titulo: "Batman",
     ano: 2022,

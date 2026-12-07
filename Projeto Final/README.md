@@ -32,7 +32,7 @@ Projeto Final/
 
 1. **Ideia**: site que liga filmes a quadrinhos, aproveitando a estreia de Doomsday.
 2. **Protótipo**: wireframe de baixa fidelidade com 3 telas (home desktop, modal, mobile) → `prototipo/wireframe.svg`.
-3. **Dados**: escolha de 11 filmes famosos com HQs de origem ou de base da história.
+3. **Dados**: escolha de 12 filmes famosos com HQs de origem ou de base da história.
 4. **HTML**: estrutura semântica (`header`, `nav`, `main`, `section`, `footer`, `dialog`).
 5. **CSS**: identidade visual de HQ, layout com Grid/Flexbox, responsivo.
 6. **JavaScript**: interatividade com eventos e manipulação do DOM.
@@ -92,7 +92,7 @@ Projeto Final/
 
 ## Imagens
 
-Coloque imagens em `img/` com o `id` do filme (`doomsday.jpg`, `superman.jpg`, `batman.jpg`, `aranha.jpg`, `guerra-infinita.jpg`, `guerra-civil.jpg`, `pantera.jpg`, `coringa.jpg`, `mulher-maravilha.jpg`, `liga.jpg`, `xmen.jpg`). Se a imagem não existir, o JS remove a tag e fica o gradiente.
+Coloque imagens em `img/` com o `id` do filme (`doomsday.jpg`, `superman.jpg`, `batman.jpg`, `aranha.jpg`, `guerra-infinita.jpg`, `guerra-civil.jpg`, `pantera.jpg`, `coringa.jpg`, `mulher-maravilha.jpg`, `liga.jpg`, `xmen.jpg`, `supergirl.jpg`). Se a imagem não existir, o JS remove a tag e fica o gradiente.
 
 Capas das HQs ficam em `img/hqs/` com o nome `<id do filme>-<posição da HQ>.jpg`, começando em 0 (ex.: `doomsday-1.jpg` = 2ª HQ do Doomsday, Guerras Secretas). Sem capa, o item aparece só com texto.
 
