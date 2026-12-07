@@ -14,7 +14,7 @@ Ordem de prioridade: destaque (filme que estreia) → busca/filtro → grade de 
 Usuário não perde a posição na lista. Fecha e volta onde estava.
 
 **Mudou algo do protótipo para o site?**
-Contador de resultados e progresso "Pronto para o cinema!" entraram durante o desenvolvimento.
+Sim. Entraram durante o desenvolvimento: pôster como fundo do topo (no lugar do balão "POW!"), rolo de quadrinhos animado no cabeçalho, pôsteres nos cards, capas das HQs no modal, contador de resultados e progresso "Pronto para o cinema!". Protótipo serve para organizar; o visual evolui testando.
 
 ## HTML
 
@@ -47,7 +47,7 @@ Tag (`body`), classe (`.card`), id (`#busca`), descendente (`.topo nav a`), filh
 **Como é o responsivo?**
 - `repeat(auto-fill, minmax(220px, 1fr))`: número de colunas se ajusta sozinho.
 - `clamp()`: fonte cresce/diminui com a tela.
-- Media queries: 900px esconde o balão; 600px força 2 colunas e empilha itens do modal.
+- Media queries: 900px deixa o pôster do topo ocupando tudo e mais apagado atrás do texto; 600px força 2 colunas e empilha itens do modal.
 
 **O que são variáveis CSS?**
 `--destaque` etc. no `:root`. Muda num lugar, muda no site todo. Também uso `--c1`/`--c2` por card, definidas pelo JS, para cada filme ter seu gradiente.
@@ -109,6 +109,15 @@ Representação da página como árvore de objetos que o JS pode ler e alterar.
 
 **Por que a grade é recriada ao fechar o modal?**
 Evento `close` do dialog chama `renderizarGrade()` para atualizar o progresso nos cards.
+
+**Como funciona o rolo de quadrinhos do cabeçalho?**
+`.topo::before` tem a imagem `quadrinhos.jpg` repetida. `@keyframes rolo` muda `background-position` de `0` até `-480px` (largura de uma imagem). `linear infinite` → velocidade constante e loop sem emenda. `.topo::after` põe uma película escura para o menu ficar legível.
+
+**Como é feito o fundo do topo?**
+Três camadas dentro de `.hero-fundo`: `::before` = imagem desfocada (`filter: blur`) cobrindo tudo; `img` = pôster nítido com `mask-image` nas bordas e `zoom-lento`; `::after` = degradê escuro atrás do texto. `aria-hidden="true"` porque é decorativo.
+
+**Como as capas aparecem nas HQs?**
+Nome do arquivo segue padrão `img/hqs/<id do filme>-<posição>.jpg`. JS monta o caminho com template string. Sem arquivo → evento `error` remove a `<img>`.
 
 ## Pergunta coringa
 

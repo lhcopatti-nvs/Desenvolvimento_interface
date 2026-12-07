@@ -49,6 +49,10 @@ Projeto Final/
 | Essencial x Opcional | Hierarquia clara do que ler primeiro |
 | Estilo HQ (contorno preto, sombra dura, retícula, fonte Bangers) | Combina com o tema |
 | Amarelo como cor de destaque | Alto contraste com o fundo escuro |
+| Pôster do filme como fundo do topo | Impacto visual e contexto do filme em destaque |
+| Rolo de quadrinhos no cabeçalho | Reforça o tema HQ sem atrapalhar a leitura (película escura por cima) |
+| Pôster em cada card e capa em cada HQ | Usuário reconhece o filme/HQ pela imagem |
+| Ano ao lado do título | Leitura clara, mesmo destaque do nome |
 
 ## Usabilidade e acessibilidade
 
@@ -72,8 +76,9 @@ Projeto Final/
 - **Flexbox** no cabeçalho, controles e itens do modal.
 - `clamp()` para títulos fluidos.
 - Media queries em 900px e 600px (2 colunas no celular).
-- Animações: `@keyframes` (fundo do hero, entrada dos cards, modal subindo, balão pulsando) e `transition` no hover.
-- Pseudo-elementos `::before`/`::after` para retícula e degradê nos cards.
+- Animações: `@keyframes` (`rolo`: quadrinhos passando no cabeçalho; `zoom-lento`: pôster do topo; `surgir`: entrada dos cards; `subir`: modal) e `transition` no hover.
+- Pseudo-elementos `::before`/`::after` para retícula e degradê nos cards, rolo de quadrinhos no cabeçalho e camadas do fundo do topo (imagem desfocada + película escura).
+- `mask-image` para o pôster do topo se misturar ao fundo, `filter: blur()` na camada desfocada.
 
 ## JavaScript e DOM
 

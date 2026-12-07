@@ -24,7 +24,7 @@ Por isso fiz o **Leia Antes**: você escolhe o filme e o site mostra quais quadr
 - *(abrir um card)* "Cada HQ tem selo **essencial** ou **opcional**, autores e o motivo de ler."
 - *(marcar "Já li")* "Marco o que já li, a barra de progresso atualiza e fica salvo mesmo fechando o navegador."
 
-"Visual inspirado em HQ: contorno preto, sombra dura, retícula de pontos e fonte de quadrinho. Amarelo como destaque por ter alto contraste. Pensando em acessibilidade: tudo funciona por teclado, tem link para pular conteúdo, labels nos campos e respeito à opção de reduzir animações."
+"Visual inspirado em HQ: contorno preto, sombra dura, retícula de pontos, fonte de quadrinho e um rolo de quadrinhos passando no cabeçalho. Cada filme tem o pôster e cada HQ a capa. Amarelo como destaque por ter alto contraste. Pensando em acessibilidade: tudo funciona por teclado, tem link para pular conteúdo, labels nos campos e respeito à opção de reduzir animações."
 
 *(se der tempo: diminuir a janela para mostrar o responsivo)*
 
