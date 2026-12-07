@@ -148,7 +148,7 @@ h2 {
 
 /* camada 2: pôster nítido à direita, com zoom lento */
 .hero-fundo img {
-  position: absolute; left: 0; right: 0; top: 4%; margin: 0 auto;
+  position: absolute; left: 30%; right: 0; top: 4%; margin: 0 auto;
   height: 92%; width: auto; max-width: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 85%, transparent);
   mask-image: linear-gradient(to right, transparent, #000 20%, #000 85%, transparent);
@@ -363,7 +363,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 
 /* ===== Responsivo ===== */
 @media (max-width: 900px) {
-  .hero-fundo img { margin: 0; top: 0; height: 100%; width: 100%; object-fit: cover; opacity: .45; -webkit-mask-image: none; mask-image: none; }
+  .hero-fundo img { left: 0; margin: 0; top: 0; height: 100%; width: 100%; object-fit: cover; opacity: .45; -webkit-mask-image: none; mask-image: none; }
   .hero-fundo::after { background: linear-gradient(to top, var(--fundo), rgba(13, 13, 18, .55)); }
 }
 
