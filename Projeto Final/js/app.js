@@ -1,128 +1,94 @@
-/*
-  =====================================================================
-  app.js — toda a interatividade do site "Leia Antes"
-  ---------------------------------------------------------------------
-  Ordem do arquivo:
-    1. Pega os elementos da página (DOM)
-    2. Variáveis de estado (o que muda enquanto o usuário usa o site)
-    3. localStorage (salvar quais HQs a pessoa já leu)
-    4. Grade de filmes (busca, filtro, criação dos cards)
-    5. Modal com as HQs de cada filme
-    6. Eventos (o que acontece em cada clique / digitação)
-    7. Contagem regressiva do Doomsday
-    8. Início: desenha a grade pela primeira vez
-  Os dados (filmes e HQs) ficam em js/dados.js, carregado ANTES deste
-  arquivo no index.html — por isso a variável "filmes" já existe aqui.
-  =====================================================================
-*/
+// app.js - parte interativa do site
+// Os filmes vêm do dados.js, que é carregado antes deste arquivo.
 
-// ===== 1. Elementos do DOM =====
-// querySelector pega UM elemento pelo seletor CSS (#id ou .classe).
-// querySelectorAll pega TODOS que combinam (devolve uma lista).
-// Uso const porque a referência ao elemento nunca muda.
-const grade = document.querySelector("#grade");         // <div> onde os cards são inseridos
-const busca = document.querySelector("#busca");         // campo de busca
-const filtros = document.querySelectorAll(".filtro");   // botões Todos / Marvel / DC
-const contador = document.querySelector("#contador");   // texto "X filmes encontrados"
-const modal = document.querySelector("#modal");         // <dialog> que abre com as HQs
-const modalLista = document.querySelector("#modal-lista"); // <ol> com as HQs dentro do modal
+// ===== Elementos da página =====
+// Pego os elementos do HTML para usar no JS.
+const grade = document.querySelector("#grade");             // onde ficam os cards
+const busca = document.querySelector("#busca");             // campo de busca
+const filtros = document.querySelectorAll(".filtro");       // botões Todos / Marvel / DC
+const contador = document.querySelector("#contador");       // "X filmes encontrados"
+const modal = document.querySelector("#modal");             // janela das HQs
+const modalLista = document.querySelector("#modal-lista");  // lista de HQs dentro do modal
 
-// ===== 2. Estado =====
-// let porque esses valores MUDAM durante o uso.
-let universoAtual = "todos";  // filtro escolhido: "todos", "marvel" ou "dc"
-let lidos = carregarLidos();  // lista de HQs marcadas como lidas, ex.: ["batman-0", "aranha-1"]
+// ===== Variáveis que mudam =====
+let universoAtual = "todos";  // filtro escolhido
+let lidos = carregarLidos();  // HQs marcadas como lidas, ex: ["batman-0"]
 
-// ===== 3. localStorage: salva quais HQs o usuário já leu =====
-// localStorage guarda texto no navegador e NÃO apaga ao fechar a página.
-// Como só guarda texto, uso JSON.stringify para salvar o array
-// e JSON.parse para transformar de volta em array.
+// ===== Salvar no navegador (localStorage) =====
+// Pega a lista de HQs lidas salva no navegador.
+// localStorage só guarda texto, por isso uso JSON.parse para virar array de novo.
 function carregarLidos() {
   try {
-    // se ainda não existe nada salvo, getItem devolve null → usa []
     return JSON.parse(localStorage.getItem("lidos")) || [];
   } catch {
-    // try/catch: se o navegador bloquear o storage ou o dado estiver
-    // corrompido, o site não quebra — só começa com a lista vazia
-    return [];
+    return []; // se der erro, começa vazio
   }
 }
 
+// Salva a lista no navegador (JSON.stringify transforma o array em texto).
 function salvarLidos() {
   try {
     localStorage.setItem("lidos", JSON.stringify(lidos));
   } catch {
-    // navegador bloqueou o storage: segue sem salvar
+    // se o navegador bloquear, só não salva
   }
 }
 
-// Cria um identificador único para cada HQ: "idDoFilme-posição".
-// Ex.: a 1ª HQ do Batman = "batman-0". Usado no localStorage
-// e também no nome do arquivo da capa (img/hqs/batman-0.jpg).
+// Cria um nome único para cada HQ: "filme-posição" (ex: "batman-0").
+// Também é o nome da imagem da capa.
 function chave(filme, indice) {
   return filme.id + "-" + indice;
 }
 
-// Conta quantas HQs de um filme já foram lidas.
-// filter mantém só as HQs cuja chave está na lista "lidos";
-// .length dá a quantidade.
+// Conta quantas HQs do filme já foram lidas.
 function progresso(filme) {
   const feitos = filme.hqs.filter((hq, i) => lidos.includes(chave(filme, i))).length;
   return { feitos, total: filme.hqs.length };
 }
 
-// ===== 4. Grade de filmes =====
-// Função principal: filtra a lista de filmes e desenha os cards na tela.
-// É chamada no início, a cada letra digitada, a cada clique no filtro
-// e quando o modal fecha.
+// ===== Grade de filmes =====
+// Filtra os filmes pela busca e pelo filtro e desenha os cards.
 function renderizarGrade() {
-  // texto digitado, sem espaços nas pontas e em minúsculo
-  // (minúsculo dos dois lados → "BATMAN" e "batman" dão o mesmo resultado)
+  // texto digitado, em minúsculo para não importar maiúscula/minúscula
   const termo = busca.value.trim().toLowerCase();
 
-  // filter devolve um NOVO array só com os filmes que passam nas duas regras
+  // filter deixa só os filmes que passam nas duas condições
   const lista = filmes.filter((filme) => {
-    // regra 1: está no universo escolhido (ou o filtro é "todos")
+    // 1) é do universo escolhido
     const noUniverso = universoAtual === "todos" || filme.universo === universoAtual;
-    // regra 2: o termo aparece no título do filme OU no nome de alguma HQ
-    // (map pega os nomes das HQs, join junta tudo num texto só)
+    // 2) o texto aparece no nome do filme ou de alguma HQ
     const textoBusca = (filme.titulo + " " + filme.hqs.map((hq) => hq.titulo + " " + hq.original).join(" ")).toLowerCase();
     return noUniverso && textoBusca.includes(termo);
   });
 
-  // limpa a grade antes de desenhar de novo
-  grade.innerHTML = "";
-  // textContent troca só o texto do elemento
+  grade.innerHTML = ""; // limpa a grade
   contador.textContent = lista.length + (lista.length === 1 ? " filme encontrado" : " filmes encontrados");
 
-  // nenhum resultado → mostra mensagem e para a função
+  // se não achou nada, mostra aviso
   if (lista.length === 0) {
     grade.innerHTML = '<p class="vazio">Nenhum filme encontrado. Tente outro nome.</p>';
     return;
   }
 
-  // para cada filme: cria o card e insere dentro da grade (appendChild)
+  // cria um card para cada filme e coloca na grade
   lista.forEach((filme, i) => grade.appendChild(criarCard(filme, i)));
 }
 
-// Cria UM card de filme. Recebe o objeto do filme e sua posição (i).
+// Cria o card de um filme.
 function criarCard(filme, i) {
   const { feitos, total } = progresso(filme);
 
-  // createElement cria um elemento novo (ainda fora da página).
-  // Uso <button> e não <div> porque botão já funciona com Tab e Enter
-  // (acessibilidade por teclado).
+  // uso button para funcionar com Tab e Enter (acessibilidade)
   const card = document.createElement("button");
   card.type = "button";
-  // classList/className: a classe "marvel" ou "dc" muda a cor do selo no CSS
-  card.className = "card " + filme.universo;
-  // setProperty define variáveis CSS (--c1, --c2) só para este card:
-  // são as cores do gradiente que aparece se não houver pôster
+  card.className = "card " + filme.universo; // classe marvel ou dc
+  // cores do gradiente do card (aparece se não tiver pôster)
   card.style.setProperty("--c1", filme.cores[0]);
   card.style.setProperty("--c2", filme.cores[1]);
-  // atraso diferente para cada card → efeito de "cascata" na animação de entrada
+  // cada card aparece um pouco depois do outro
   card.style.animationDelay = i * 70 + "ms";
 
-  // template string (crase) permite misturar HTML com variáveis ${...}
+  // conteúdo do card (template string com as informações do filme)
   card.innerHTML = `
     <img class="capa" src="img/${filme.id}.jpg" alt="">
     <span class="selo">${filme.universo === "marvel" ? "Marvel" : "DC"}</span>
@@ -130,37 +96,31 @@ function criarCard(filme, i) {
     <p>${total} ${total === 1 ? "HQ" : "HQs"} · ${feitos} ${feitos === 1 ? "lida" : "lidas"}</p>
     <div class="barra"><span style="width:${(feitos / total) * 100}%"></span></div>
   `;
-  // ? : é o operador ternário (um if/else em uma linha): singular ou plural
 
-  // evento "error": se o pôster não existir na pasta img/,
-  // remove a <img> e fica só o gradiente
+  // se o pôster não existir, tira a imagem e fica o gradiente
   card.querySelector(".capa").addEventListener("error", (e) => e.target.remove());
-  // evento "click": abre o modal com as HQs deste filme
+  // clicou no card -> abre as HQs do filme
   card.addEventListener("click", () => abrirModal(filme));
   return card;
 }
 
-// ===== 5. Modal com as HQs =====
-// Preenche o <dialog> com os dados do filme clicado e abre.
+// ===== Modal com as HQs =====
+// Preenche o modal com os dados do filme e abre.
 function abrirModal(filme) {
-  // cores do topo do modal = cores do filme
   modal.style.setProperty("--c1", filme.cores[0]);
   modal.style.setProperty("--c2", filme.cores[1]);
-  // textContent: coloca só texto (mais seguro que innerHTML)
   document.querySelector("#modal-selo").textContent = filme.universo === "marvel" ? "Marvel" : "DC";
   document.querySelector("#modal-selo").className = "selo " + filme.universo;
   document.querySelector("#modal-titulo").textContent = filme.titulo + " (" + filme.ano + ")";
   document.querySelector("#modal-sinopse").textContent = filme.sinopse;
 
-  // limpa a lista e cria um <li> para cada HQ
+  // cria um item da lista para cada HQ
   modalLista.innerHTML = "";
   filme.hqs.forEach((hq, i) => {
     const item = document.createElement("li");
-    // classe "essencial" ou "opcional" muda a cor da borda no CSS
-    item.className = "hq " + hq.nivel;
+    item.className = "hq " + hq.nivel; // essencial ou opcional
     const id = "hq-" + chave(filme, i);
-    // a capa segue o padrão img/hqs/<filme>-<posição>.jpg
-    // o checkbox já vem marcado (checked) se a HQ está na lista "lidos"
+    // checkbox já vem marcado se a HQ estiver na lista de lidas
     item.innerHTML = `
       <img class="hq-capa" src="img/hqs/${chave(filme, i)}.jpg" alt="Capa de ${hq.titulo}">
       <div class="hq-info">
@@ -174,64 +134,53 @@ function abrirModal(filme) {
         Já li
       </label>
     `;
-    // label com "for" igual ao id do input → clicar no texto "Já li" marca o checkbox
 
-    // sem capa em img/hqs/ → remove a imagem
+    // se não tiver capa, tira a imagem
     item.querySelector(".hq-capa").addEventListener("error", (e) => e.target.remove());
 
-    // evento "change": dispara quando o checkbox é marcado/desmarcado
+    // marcou ou desmarcou "Já li" -> salva e atualiza a barra
     item.querySelector("input").addEventListener("change", (e) => {
-      marcarLido(filme, i, e.target.checked); // salva
-      atualizarProgressoModal(filme);         // atualiza a barra na hora
+      marcarLido(filme, i, e.target.checked);
+      atualizarProgressoModal(filme);
     });
 
     modalLista.appendChild(item);
   });
 
   atualizarProgressoModal(filme);
-  // showModal(): abre o <dialog> como modal — fundo escuro, foco preso
-  // dentro dele e a tecla Esc fecha sozinha (recurso nativo do HTML)
-  modal.showModal();
+  modal.showModal(); // abre o dialog (Esc fecha sozinho)
 }
 
-// Marca ou desmarca uma HQ como lida e salva no localStorage.
+// Marca ou desmarca uma HQ como lida.
 function marcarLido(filme, indice, marcado) {
   const k = chave(filme, indice);
-  // primeiro remove a chave (evita duplicar)...
-  lidos = lidos.filter((item) => item !== k);
-  // ...e adiciona de volta só se estiver marcado
-  if (marcado) lidos.push(k);
+  lidos = lidos.filter((item) => item !== k); // tira da lista
+  if (marcado) lidos.push(k);                 // coloca de volta se marcou
   salvarLidos();
 }
 
-// Atualiza a barra amarela e o texto de progresso dentro do modal.
+// Atualiza a barra e o texto de progresso do modal.
 function atualizarProgressoModal(filme) {
   const { feitos, total } = progresso(filme);
-  // largura da barra em % = lidas / total × 100
   document.querySelector("#modal-barra").style.width = (feitos / total) * 100 + "%";
   document.querySelector("#modal-progresso").textContent =
     feitos === total ? "Pronto para o cinema! 🍿" : feitos + " de " + total + " HQs lidas";
 }
 
-// ===== 6. Eventos =====
-// addEventListener("evento", função): quando o evento acontecer, roda a função.
-
-// "input" dispara a cada letra digitada → busca em tempo real
+// ===== Eventos =====
+// busca em tempo real: roda a cada letra digitada
 busca.addEventListener("input", renderizarGrade);
 
-// Filtros Todos / Marvel / DC
+// filtros: deixa só o botão clicado ativo e filtra de novo
 filtros.forEach((botao) => {
   botao.addEventListener("click", () => {
-    // tira o destaque de todos os botões...
     filtros.forEach((b) => {
       b.classList.remove("ativo");
-      b.setAttribute("aria-pressed", "false"); // avisa o leitor de tela que não está ativo
+      b.setAttribute("aria-pressed", "false");
     });
-    // ...e coloca só no clicado
     botao.classList.add("ativo");
     botao.setAttribute("aria-pressed", "true");
-    // dataset lê o atributo data-universo="..." do HTML
-    universoAtual = botao.dataset.universo;
+    universoAtual = botao.dataset.universo; // lê o data-universo do botão
     renderizarGrade();
   });
 });
@@ -239,57 +188,50 @@ filtros.forEach((botao) => {
 // botão X fecha o modal
 modal.querySelector(".fechar").addEventListener("click", () => modal.close());
 
-// clique fora da caixa (no fundo escuro) fecha:
-// quando se clica no fundo, o alvo do clique (e.target) é o próprio <dialog>
+// clicar fora da caixa (no fundo escuro) também fecha
 modal.addEventListener("click", (e) => {
   if (e.target === modal) modal.close();
 });
 
-// evento "close" do dialog: ao fechar, redesenha os cards
-// (o progresso pode ter mudado enquanto o modal estava aberto)
+// quando fecha, atualiza os cards (o progresso pode ter mudado)
 modal.addEventListener("close", renderizarGrade);
 
-// botão "Ver HQs do Doomsday" do topo:
-// find devolve o PRIMEIRO filme com destaque: true (o Doomsday)
+// botão do topo: abre as HQs do filme em destaque (Doomsday)
 document.querySelector("#btn-destaque").addEventListener("click", () => {
   abrirModal(filmes.find((f) => f.destaque));
 });
 
-// ===== 7. Contagem regressiva =====
-// Data da estreia com fuso de Brasília (-03:00)
-const estreia = new Date("2026-12-18T00:00:00-03:00");
+// ===== Contagem regressiva =====
+const estreia = new Date("2026-12-18T00:00:00-03:00"); // data da estreia
 
-// Deixa sempre com 2 dígitos: 5 → "05"
+// deixa o número com 2 dígitos (5 vira "05")
 function doisDigitos(n) {
   return String(n).padStart(2, "0");
 }
 
 function atualizarContagem() {
-  // subtrair duas datas dá a diferença em MILISSEGUNDOS
+  // data da estreia - agora = tempo que falta (em milissegundos)
   const diferenca = estreia - new Date();
 
-  // já estreou → troca o texto e para o relógio
+  // se já estreou, troca o texto e para o relógio
   if (diferenca <= 0) {
     document.querySelector(".contagem").textContent = "Já nos cinemas!";
     clearInterval(timer);
     return;
   }
 
-  // ms → segundos
+  // transformo em segundos e separo em dias, horas, minutos e segundos
+  // 1 dia = 86400 s, 1 hora = 3600 s, 1 minuto = 60 s (% pega o resto)
   const segundosTotais = Math.floor(diferenca / 1000);
-  // 1 dia = 86400 s | 1 hora = 3600 s | 1 minuto = 60 s
-  // % (resto da divisão) pega o que sobra depois de tirar os dias/horas/minutos
   document.querySelector("#dias").textContent = doisDigitos(Math.floor(segundosTotais / 86400));
   document.querySelector("#horas").textContent = doisDigitos(Math.floor((segundosTotais % 86400) / 3600));
   document.querySelector("#minutos").textContent = doisDigitos(Math.floor((segundosTotais % 3600) / 60));
   document.querySelector("#segundos").textContent = doisDigitos(segundosTotais % 60);
 }
 
-// setInterval roda a função a cada 1000 ms (1 segundo).
-// Guardo em "timer" para poder parar depois com clearInterval.
+// atualiza a contagem a cada 1 segundo
 const timer = setInterval(atualizarContagem, 1000);
-atualizarContagem(); // roda uma vez já, sem esperar o 1º segundo
+atualizarContagem(); // roda uma vez logo ao abrir
 
-// ===== 8. Início =====
-// desenha a grade assim que a página carrega
-renderizarGrade();
+// ===== Início =====
+renderizarGrade(); // mostra os filmes quando a página abre

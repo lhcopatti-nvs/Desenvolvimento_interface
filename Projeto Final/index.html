@@ -1,35 +1,25 @@
 <!DOCTYPE html>
-<!--
-  index.html — ESTRUTURA da página (HTML5 semântico)
-  Semântico = tags que dizem o significado do conteúdo:
-  header (cabeçalho), nav (menu), main (conteúdo principal),
-  section (seções), footer (rodapé), dialog (janela modal).
-  O visual está em css/style.css e a interatividade em js/app.js.
--->
-<!-- lang="pt-BR": leitor de tela lê com pronúncia em português -->
+<!-- Estrutura da página. Usei tags semânticas (header, nav, main, section, footer, dialog). -->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <!-- viewport: faz o site se adaptar à largura do celular (responsivo) -->
+  <!-- viewport: deixa o site responsivo no celular -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Leia Antes: descubra quais quadrinhos ler para entender melhor filmes da Marvel e da DC.">
   <title>Leia Antes — HQs para entender o filme</title>
-  <!-- fontes do Google: Bangers (títulos estilo HQ) e Inter (textos) -->
+  <!-- fontes: Bangers (títulos de HQ) e Inter (textos) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-  <!-- ACESSIBILIDADE: link escondido que aparece ao apertar Tab.
-       Permite pular direto para os filmes sem passar pelo menu. -->
+  <!-- link escondido que aparece no Tab, para pular direto aos filmes (acessibilidade) -->
   <a class="pular" href="#filmes">Pular para os filmes</a>
 
-  <!-- CABEÇALHO: logo + menu. Fica grudado no topo (position: sticky no CSS).
-       O rolo de quadrinhos animado é feito só no CSS (.topo::before). -->
+  <!-- Cabeçalho: logo + menu. O rolo de quadrinhos é feito no CSS. -->
   <header class="topo">
     <a href="#" class="logo">Leia<span>Antes</span></a>
-    <!-- nav = menu de navegação. Os links com # levam até a seção com aquele id -->
     <nav aria-label="Menu principal">
       <a href="#filmes">Filmes</a>
       <a href="#como">Como funciona</a>
@@ -38,11 +28,9 @@
   </header>
 
   <main>
-    <!-- HERO (destaque do topo): filme que vai estrear + contagem regressiva.
-         aria-labelledby liga a seção ao seu título, para o leitor de tela. -->
+    <!-- Destaque do topo: Doomsday + contagem regressiva -->
     <section class="hero" aria-labelledby="hero-titulo">
-      <!-- Fundo com o pôster. aria-hidden="true" e alt="" porque é só decoração:
-           o leitor de tela ignora. As camadas (desfoque, degradê) estão no CSS. -->
+      <!-- pôster de fundo (só decoração, por isso aria-hidden e alt vazio) -->
       <div class="hero-fundo" aria-hidden="true">
         <img src="img/hero-doomsday.jpg" alt="">
       </div>
@@ -51,8 +39,7 @@
         <h1 id="hero-titulo">Vingadores<br>Doomsday!</h1>
         <p class="hero-sub">Leia as HQs certas antes da estreia e chegue no cinema sabendo quem é o Doutor Destino.</p>
 
-        <!-- CONTAGEM REGRESSIVA: os números (00) são trocados pelo JavaScript
-             a cada segundo, usando os ids dias / horas / minutos / segundos -->
+        <!-- números da contagem: o JS troca a cada segundo -->
         <div class="contagem" role="timer" aria-label="Contagem regressiva para a estreia">
           <div><strong id="dias">00</strong><span>dias</span></div>
           <div><strong id="horas">00</strong><span>horas</span></div>
@@ -60,23 +47,20 @@
           <div><strong id="segundos">00</strong><span>seg</span></div>
         </div>
 
-        <!-- botão que abre o modal com as HQs do Doomsday (evento click no app.js) -->
         <button class="botao" id="btn-destaque" type="button">Ver HQs do Doomsday</button>
       </div>
     </section>
 
-    <!-- SEÇÃO DE FILMES: busca, filtros e a grade de cards -->
+    <!-- Filmes: busca, filtros e grade de cards -->
     <section id="filmes" class="filmes" aria-labelledby="filmes-titulo">
       <h2 id="filmes-titulo">Escolha o filme</h2>
 
       <div class="controles">
-        <!-- label ligado ao input pelo for="busca". Classe .sr esconde na tela,
-             mas o leitor de tela continua lendo. -->
+        <!-- label escondido na tela, mas o leitor de tela lê -->
         <label for="busca" class="sr">Buscar filme ou HQ</label>
         <input id="busca" type="search" placeholder="Buscar filme ou HQ..." autocomplete="off">
 
-        <!-- FILTROS: data-universo guarda o valor que o JS lê (botao.dataset.universo).
-             aria-pressed diz ao leitor de tela qual botão está ativo. -->
+        <!-- data-universo é lido pelo JS; aria-pressed mostra qual está ativo -->
         <div class="filtros" role="group" aria-label="Filtrar por universo">
           <button type="button" class="filtro ativo" data-universo="todos" aria-pressed="true">Todos</button>
           <button type="button" class="filtro" data-universo="marvel" aria-pressed="false">Marvel</button>
@@ -84,15 +68,13 @@
         </div>
       </div>
 
-      <!-- aria-live="polite": o leitor de tela anuncia quando o texto muda
-           ("3 filmes encontrados") -->
+      <!-- aria-live: o leitor de tela avisa quando o número muda -->
       <p id="contador" class="contador" aria-live="polite"></p>
-      <!-- GRADE: começa VAZIA. Os cards são criados pelo JavaScript
-           (createElement + appendChild) a partir do array em dados.js -->
+      <!-- a grade começa vazia, os cards são criados pelo JS -->
       <div id="grade" class="grade"></div>
     </section>
 
-    <!-- COMO FUNCIONA: lista ordenada (ol) porque são passos em sequência -->
+    <!-- Como funciona: lista em ordem (ol) porque são passos -->
     <section id="como" class="como" aria-labelledby="como-titulo">
       <h2 id="como-titulo">Como funciona</h2>
       <ol class="passos">
@@ -114,23 +96,19 @@
       </ol>
     </section>
 
-    <!-- SOBRE: explica o problema que o site resolve -->
+    <!-- Sobre o site -->
     <section id="sobre" class="sobre" aria-labelledby="sobre-titulo">
       <h2 id="sobre-titulo">Sobre</h2>
       <p>Muita gente sai do cinema sem entender referências que vêm dos quadrinhos. O <strong>Leia Antes</strong> indica as HQs certas para cada filme, sem precisar ler 60 anos de história.</p>
     </section>
   </main>
 
-  <!-- RODAPÉ -->
   <footer class="rodape">
     <p>Projeto Final — Desenvolvimento de Interfaces Web · Luis Henrique Roosevelt Copatti · 2026</p>
     <p class="aviso">Projeto acadêmico sem fins comerciais. Personagens e títulos pertencem às suas editoras.</p>
   </footer>
 
-  <!-- MODAL: <dialog> é a janela nativa do HTML.
-       O JS abre com modal.showModal() e fecha com modal.close().
-       Vantagens: fundo escuro automático, foco fica preso dentro
-       e a tecla Esc fecha sozinha. O conteúdo é preenchido pelo JS. -->
+  <!-- Modal: janela nativa do HTML. O JS preenche e abre com showModal(). Esc fecha. -->
   <dialog id="modal" aria-labelledby="modal-titulo">
     <button type="button" class="fechar" aria-label="Fechar">&times;</button>
     <div class="modal-topo">
@@ -142,12 +120,11 @@
         <small id="modal-progresso"></small>
       </div>
     </div>
-    <!-- lista das HQs: os <li> são criados pelo JS para o filme clicado -->
+    <!-- as HQs são colocadas aqui pelo JS -->
     <ol id="modal-lista" class="lista-hqs"></ol>
   </dialog>
 
-  <!-- SCRIPTS no final do body: a página já existe quando o JS roda.
-       dados.js vem ANTES porque o app.js usa a variável "filmes" dele. -->
+  <!-- scripts no final; dados.js antes porque o app.js usa os filmes dele -->
   <script src="js/dados.js"></script>
   <script src="js/app.js"></script>
 </body>

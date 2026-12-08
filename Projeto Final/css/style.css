@@ -1,17 +1,7 @@
-/*
-  =====================================================================
-  style.css — todo o VISUAL do site "Leia Antes"
-  ---------------------------------------------------------------------
-  Identidade de HQ: contorno preto, sombra dura (sem desfoque),
-  pontinhos de retícula, fonte Bangers e amarelo de destaque.
-  Ordem: variáveis → base → cabeçalho → hero → seções → cards →
-         modal → animações (@keyframes) → responsivo (@media)
-  =====================================================================
-*/
+/* style.css - visual do site, estilo HQ (contorno preto, sombra dura e amarelo de destaque) */
 
 /* ===== Variáveis ===== */
-/* :root = variáveis globais. Mudo a cor aqui e muda no site inteiro.
-   Uso: var(--destaque) */
+/* cores e fontes em variáveis, para mudar em um lugar só */
 :root {
   --fundo: #0d0d12;
   --superficie: #17171f;
@@ -25,10 +15,10 @@
   --fonte-texto: "Inter", system-ui, sans-serif;
 }
 
-/* * = seletor universal: zera margens e faz padding/borda contarem dentro da largura */
+/* zera margens e faz a borda contar na largura */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 
-/* rolagem suave ao clicar nos links do menu */
+/* rolagem suave nos links do menu */
 html { scroll-behavior: smooth; }
 
 body {
@@ -44,14 +34,14 @@ h1, h2, .logo, .num {
   font-weight: 400;
 }
 
-/* clamp(mínimo, ideal, máximo): fonte cresce com a tela, mas com limites */
+/* clamp: fonte cresce com a tela, com mínimo e máximo */
 h2 {
   font-size: clamp(2rem, 5vw, 3rem);
   margin-bottom: 1.5rem;
   text-shadow: 3px 3px 0 var(--borda);
 }
 
-/* ACESSIBILIDADE: contorno amarelo em quem recebe foco pelo teclado (Tab) */
+/* contorno amarelo ao navegar com Tab */
 :focus-visible { outline: 3px solid var(--destaque); outline-offset: 3px; }
 
 /* texto só para leitores de tela */
@@ -68,8 +58,7 @@ h2 {
 .pular:focus { top: 1rem; }
 
 /* ===== Cabeçalho ===== */
-/* sticky: o cabeçalho rola junto até o topo e fica grudado lá.
-   Flexbox: logo à esquerda, menu à direita (space-between). */
+/* sticky: cabeçalho fica grudado no topo */
 .topo {
   position: sticky; top: 0; z-index: 10; overflow: hidden;
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .5rem;
@@ -78,12 +67,7 @@ h2 {
   border-bottom: 3px solid var(--borda);
 }
 
-/* ROLO DE QUADRINHOS passando no fundo do cabeçalho
-   ::before = elemento "falso" criado pelo CSS, sem mexer no HTML.
-   A imagem se repete (repeat) com 480px de largura.
-   animation: rolo → muda o background-position (ver @keyframes rolo).
-   25s = tempo de uma volta | linear = velocidade constante | infinite = sem parar.
-   z-index: -1 → fica ATRÁS do logo e do menu. */
+/* rolo de quadrinhos: imagem repetida no fundo, a animação "rolo" faz ela andar sem parar */
 .topo::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: url("../img/quadrinhos.jpg") 0 0 / 480px auto repeat;
@@ -95,7 +79,7 @@ h2 {
   background: linear-gradient(to right, rgba(13, 13, 18, .85), rgba(13, 13, 18, .45) 50%, rgba(13, 13, 18, .85));
 }
 
-/* contorno preto nas letras (text-shadow) para ler bem por cima dos quadrinhos */
+/* sombra preta nas letras para ler bem em cima dos quadrinhos */
 .topo a { text-shadow: 2px 2px 0 var(--borda), -1px -1px 0 var(--borda); }
 
 .logo { font-size: 2rem; color: var(--texto); text-decoration: none; }
@@ -109,8 +93,6 @@ h2 {
 .topo nav a:hover { color: var(--destaque); border-color: var(--destaque); }
 
 /* ===== Hero (destaque do topo) ===== */
-/* position: relative → as camadas de fundo (absolute) se posicionam dentro dele.
-   min-height: 88vh → ocupa 88% da altura da tela. */
 .hero {
   position: relative; overflow: hidden;
   display: flex; align-items: center;
@@ -120,9 +102,7 @@ h2 {
   border-bottom: 4px solid var(--borda);
 }
 
-/* pontinhos estilo retícula de HQ
-   radial-gradient desenha um pontinho; background-size repete a cada 14px.
-   mask-image faz os pontos sumirem aos poucos para a esquerda. */
+/* pontinhos estilo retícula de HQ */
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: 1;
   background-image: radial-gradient(rgba(255, 255, 255, .14) 1.5px, transparent 1.5px);
@@ -146,7 +126,7 @@ h2 {
 
 .hero-sub { font-size: 1.15rem; color: var(--texto-suave); max-width: 520px; }
 
-/* caixinhas da contagem lado a lado (Flexbox) */
+/* caixas da contagem lado a lado */
 .contagem { display: flex; gap: .75rem; margin: 2rem 0; flex-wrap: wrap; }
 .contagem div {
   min-width: 78px; text-align: center; padding: .6rem;
@@ -163,14 +143,11 @@ h2 {
   box-shadow: 5px 5px 0 var(--borda); cursor: pointer;
   transition: transform .15s, box-shadow .15s;
 }
-/* hover: botão "sobe"; active (clicando): botão "afunda" — efeito de botão de HQ */
+/* botão sobe no hover e afunda no clique */
 .botao:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 var(--borda); }
 .botao:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--borda); }
 
-/* PÔSTER DO FILME COMO FUNDO DO HERO — 3 camadas empilhadas:
-   1) ::before = imagem desfocada cobrindo tudo (dá o clima de cor)
-   2) img      = pôster nítido com bordas que somem (mask-image)
-   3) ::after  = degradê escuro atrás do texto, para ler bem */
+/* fundo do hero em 3 camadas: imagem desfocada, pôster nítido e degradê escuro */
 .hero-fundo { position: absolute; inset: 0; z-index: 0; overflow: hidden; }
 
 /* camada 1: mesma imagem desfocada preenchendo tudo (clima de cor) */
@@ -199,13 +176,13 @@ h2 {
 }
 
 /* ===== Seções ===== */
-/* scroll-margin-top: ao clicar no menu, a seção não fica escondida atrás do cabeçalho */
+/* scroll-margin-top: a seção não fica escondida atrás do cabeçalho */
 .filmes, .como, .sobre { padding: 4rem clamp(1rem, 6vw, 5rem); scroll-margin-top: 70px; }
 
-/* busca + filtros lado a lado; flex-wrap quebra a linha se faltar espaço */
+/* busca e filtros lado a lado */
 .controles { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
 
-/* flex: 1 1 260px → a busca ocupa o espaço que sobra (mínimo 260px) */
+/* busca ocupa o espaço que sobra */
 #busca {
   flex: 1 1 260px;
   font: 1rem var(--fonte-texto); color: var(--texto);
@@ -223,8 +200,7 @@ h2 {
   transition: background .2s, transform .15s;
 }
 .filtro:hover { transform: translateY(-2px); }
-/* .ativo = classe colocada pelo JS no botão clicado.
-   Seletor de atributo [data-universo="..."] dá cor diferente a cada filtro */
+/* .ativo é colocada pelo JS; cada filtro tem sua cor */
 .filtro.ativo { background: var(--destaque); color: #000; }
 .filtro[data-universo="marvel"].ativo { background: var(--marvel); color: #fff; }
 .filtro[data-universo="dc"].ativo { background: var(--dc); color: #fff; }
@@ -232,20 +208,14 @@ h2 {
 .contador { color: var(--texto-suave); margin-bottom: 1.5rem; font-size: .9rem; }
 
 /* ===== Grade e cards ===== */
-/* CSS GRID: repeat(auto-fill, minmax(220px, 1fr))
-   → cabem quantas colunas der, cada uma com no mínimo 220px.
-   Isso já deixa a grade responsiva sozinha. */
+/* grid: cabem quantas colunas der, com no mínimo 220px cada */
 .grade {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1.75rem;
 }
 
-/* CARD do filme
-   aspect-ratio 2/3 = formato de pôster.
-   var(--c1)/var(--c2) = cores definidas pelo JS para cada filme
-   (aparecem como gradiente se não houver pôster).
-   Flexbox coluna + justify-content: flex-end → texto fica embaixo. */
+/* card no formato de pôster; --c1 e --c2 vêm do JS */
 .card {
   position: relative; overflow: hidden;
   aspect-ratio: 2 / 3;
@@ -258,7 +228,7 @@ h2 {
   transition: transform .25s, box-shadow .25s;
   animation: surgir .5s ease both;
 }
-/* passar o mouse OU focar pelo teclado: card sobe e gira um pouco */
+/* card sobe e gira no hover ou no foco do teclado */
 .card:hover, .card:focus-visible {
   transform: translateY(-8px) rotate(-1.5deg);
   box-shadow: 10px 10px 0 var(--destaque);
@@ -276,14 +246,14 @@ h2 {
   background: linear-gradient(transparent 35%, rgba(0, 0, 0, .9));
 }
 
-/* pôster ocupa o card inteiro; object-fit: cover corta sem distorcer */
+/* pôster ocupa o card inteiro sem distorcer */
 .card .capa {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; transition: transform .4s;
 }
 .card:hover .capa { transform: scale(1.06); }
 
-/* > = filho direto | :not(.capa) = todos menos o pôster → texto fica por cima */
+/* texto do card fica por cima do pôster */
 .card > :not(.capa) { position: relative; z-index: 2; }
 .card h3 { font-size: 1.2rem; line-height: 1.2; }
 .card p { font-size: .85rem; color: #e4e4e7; }
@@ -297,7 +267,7 @@ h2 {
 }
 .selo.marvel, .card.marvel .selo { background: var(--marvel); }
 
-/* barra de progresso: o JS muda a largura (width) do span em % */
+/* barra de progresso: o JS muda a largura */
 .barra { height: 8px; background: rgba(255, 255, 255, .2); border-radius: 99px; overflow: hidden; }
 .barra span { display: block; height: 100%; background: var(--destaque); transition: width .4s; }
 
@@ -330,8 +300,7 @@ h2 {
 .aviso { font-size: .75rem; margin-top: .25rem; }
 
 /* ===== Modal ===== */
-/* dialog[open] = seletor de atributo: só quando o modal está aberto
-   ::backdrop = fundo escuro atrás do modal (pseudo-elemento nativo do dialog) */
+/* ::backdrop é o fundo escuro atrás do modal */
 dialog {
   width: min(720px, 92vw); max-height: 88vh; margin: auto;
   color: var(--texto); background: var(--superficie);
@@ -362,14 +331,14 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 
 .lista-hqs { list-style: none; padding: 1.25rem; display: grid; gap: 1rem; }
 
-/* cada HQ do modal: capa | informações | checkbox (Flexbox) */
+/* cada HQ: capa, informações e checkbox */
 .hq {
   display: flex; gap: 1rem; justify-content: space-between; align-items: flex-start;
   padding: 1rem; background: var(--fundo);
   border: 3px solid var(--borda); border-left: 8px solid var(--destaque); border-radius: 10px;
   animation: surgir .4s ease both;
 }
-/* .essencial = borda amarela | .opcional = borda cinza */
+/* essencial = borda amarela, opcional = cinza */
 .hq.opcional { border-left-color: #71717a; }
 .hq-info { flex: 1; }
 .hq-capa {
@@ -392,18 +361,11 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
   flex-shrink: 0; display: flex; align-items: center; gap: .4rem;
   font-weight: 600; font-size: .9rem; cursor: pointer; white-space: nowrap;
 }
-/* accent-color pinta o checkbox com a cor de destaque */
+/* checkbox na cor de destaque */
 .lido input { width: 20px; height: 20px; accent-color: var(--destaque); cursor: pointer; }
 
 /* ===== Animações ===== */
-/* @keyframes define os quadros da animação (from = início, to = fim).
-   A propriedade animation aplica no elemento.
-   entrar     → texto do hero desliza da esquerda
-   surgir     → cards e HQs aparecem subindo
-   subir      → modal abrindo
-   rolo       → quadrinhos do cabeçalho (anda 480px = largura de 1 imagem,
-                por isso a volta não dá "tranco")
-   zoom-lento → pôster do hero aproxima devagar */
+/* rolo anda 480px (largura da imagem), assim a volta não dá tranco */
 @keyframes entrar {
   from { opacity: 0; transform: translateX(-40px); }
   to { opacity: 1; transform: none; }
@@ -426,10 +388,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
 }
 
 /* ===== Responsivo ===== */
-/* @media (max-width: X) = regras que só valem em telas até X de largura.
-   900px (tablet): pôster vira fundo apagado atrás do texto.
-   600px (celular): grade com 2 colunas, filtros ocupam a largura,
-                    itens do modal empilhados. */
+/* 900px: pôster vira fundo apagado | 600px: celular com 2 colunas */
 @media (max-width: 900px) {
   .hero-fundo img { left: 0; margin: 0; top: 0; height: 100%; width: 100%; object-fit: cover; opacity: .45; -webkit-mask-image: none; mask-image: none; }
   .hero-fundo::after { background: linear-gradient(to top, var(--fundo), rgba(13, 13, 18, .55)); }
@@ -448,8 +407,7 @@ dialog::backdrop { background: rgba(0, 0, 0, .7); backdrop-filter: blur(4px); }
   .hq { flex-direction: column; }
 }
 
-/* ACESSIBILIDADE: quem desativou animações no sistema (sensibilidade a movimento)
-   vê tudo parado. !important garante que vence as outras regras. */
+/* para as animações de quem desativou movimento no sistema */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
