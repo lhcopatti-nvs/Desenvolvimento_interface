@@ -1,6 +1,23 @@
-// Dados do site: cada filme tem as HQs recomendadas.
-// nivel: "essencial" (leia antes) ou "opcional" (aprofunda a experiência)
-// cores: gradiente do card quando não há imagem em img/<id>.jpg
+/*
+  =====================================================================
+  dados.js — DADOS do site (separados da lógica, que fica no app.js)
+  ---------------------------------------------------------------------
+  "filmes" é um ARRAY (lista) de OBJETOS. Cada objeto = um filme:
+    id       → identificador; também é o nome do pôster: img/<id>.jpg
+    titulo   → nome do filme
+    ano      → ano de lançamento
+    universo → "marvel" ou "dc" (usado no filtro)
+    destaque → true só no Doomsday (botão do topo usa find() para achar)
+    cores    → gradiente do card quando não há pôster
+    sinopse  → texto do topo do modal
+    hqs      → outro array, com as HQs recomendadas:
+       titulo, original, ano, autores, porque (motivo de ler)
+       nivel: "essencial" (leia antes) ou "opcional" (aprofunda)
+       capa da HQ: img/hqs/<id do filme>-<posição>.jpg (posição começa em 0)
+  Para adicionar um filme: copiar um bloco { ... }, mudar os dados
+  e colocar as imagens com o nome certo. O resto o app.js faz sozinho.
+  =====================================================================
+*/
 
 const filmes = [
   {
