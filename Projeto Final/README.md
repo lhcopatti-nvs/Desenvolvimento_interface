@@ -2,7 +2,7 @@
 
 Projeto Final · Desenvolvimento de Interfaces Web · Luis Henrique Roosevelt Copatti · 2026
 
-## 🔗 [Acessar o site](https://lhcopatti-nvs.github.io/Desenvolvimento_interface/Projeto%20Final/)
+## 🔗 [Acessar o site](https://lhcopatti-nvs.github.io/Desenvolvimento_interface/Projeto%20Final/) · 🎬 [Assistir ao vídeo](https://lhcopatti-nvs.github.io/Desenvolvimento_interface/Projeto%20Final/video/video-apresentacao.mp4)
 
 ## Proposta
 
@@ -27,6 +27,7 @@ Projeto Final/
 ├── js/app.js           → busca, filtro, modal, progresso, contagem
 ├── img/                → imagens opcionais dos filmes (<id>.jpg)
 ├── prototipo/wireframe.svg → protótipo das telas
+├── video/video-apresentacao.mp4 → vídeo de apresentação (pitch)
 └── docs/               → roteiro do pitch e preparação da arguição
 ```
 
